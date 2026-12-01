@@ -1,7 +1,7 @@
 /*!
  * Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
  * wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html
- * v4.0.98.2 - 2026-11-27
+ * v4.0.98.2 - 2026-12-01
  *
  */
 
@@ -10,7 +10,7 @@
 /*!
  * Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
  * wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html
- * v4.0.98.2 - 2026-11-27
+ * v4.0.98.2 - 2026-12-01
  *
  */
 /*
@@ -13492,10 +13492,13 @@ Miscellaneous Utility CSS
   /**
    * Print styles
    */
-  .wb-overlay-dlg main > *, .wb-modal main > * {
+  .wb-modal main > * {
     display: none;
   }
-  .wb-overlay-dlg main .wb-overlay.open, .wb-overlay-dlg main .mfp-content, .wb-modal main .wb-overlay.open, .wb-modal main .mfp-content {
+  .wb-overlay-dlg main :not(.wb-overlay.open):not(:has(.wb-overlay.open)):not(.wb-overlay.open *) {
+    display: none;
+  }
+  .wb-overlay-dlg main .wb-overlay.open {
     display: block;
   }
   .wb-overlay.open {
