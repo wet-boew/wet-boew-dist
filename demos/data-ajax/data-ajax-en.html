@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+		wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Data Ajax - Working examples - Web Experience Toolkit
+</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<meta name="description" content="A basic AjaxLoader wrapper that inserts AJAXed-in content.">
+<link rel="alternate" hreflang="fr" href="data-ajax-fr.html">
+<link href="../../theme-wet-boew/assets/favicon.ico" rel="icon" type="image/x-icon">
+<link rel="stylesheet" href="../../theme-wet-boew/css/theme.min.css">
+<link rel="stylesheet" href="demo/data-ajax.min.css">
+<noscript><link rel="stylesheet" href="../../wet-boew/css/noscript.min.css"></noscript>
+</head>
+<body vocab="http://schema.org/" resource="#wb-webpage" typeof="WebPage">
+<nav>
+<ul id="wb-tphp">
+<li class="wb-slc">
+<a class="wb-sl" href="#wb-cont">Skip to main content</a>
+</li>
+<li class="wb-slc visible-sm visible-md visible-lg">
+<a class="wb-sl" href="#wb-info">Skip to "About this site"</a>
+</li>
+</ul>
+</nav>
+<header role="banner">
+<div id="wb-bnr">
+<div id="wb-bar">
+<div class="container">
+<div class="row">
+<section id="wb-lng" class="visible-md visible-lg">
+<h2>Language selection</h2>
+<ul class="text-right">
+<li><a lang="fr" hreflang="fr" href="data-ajax-fr.html">Français</a></li>
+<li class="curr">English&#32;<span>(current)</span></li>
+</ul>
+</section>
+<section class="wb-mb-links col-xs-12 visible-sm visible-xs" id="wb-glb-mn">
+<h2>Search and menus</h2>
+<ul class="pnl-btn list-inline text-right">
+<li><a href="#mb-pnl" title="Search and menus" aria-controls="mb-pnl" class="overlay-lnk btn btn-sm btn-default" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Search and menus</span></span></span></a></li>
+</ul>
+<div id="mb-pnl"></div>
+</section>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div id="wb-sttl" class="col-md-8">
+<a href="../../index-en.html">
+<img src="../../theme-wet-boew/assets/logo.svg" alt="">
+<span>Web Experience Toolkit<span class="wb-inv">, </span><small>Collaborative open source project led by the Government of Canada</small></span>
+</a>
+</div>
+<section id="wb-srch" class="col-md-4 visible-md visible-lg">
+<h2>Search</h2>
+<form action="https://google.ca/search" method="get" role="search" class="form-inline">
+<div class="form-group">
+<label for="wb-srch-q">Search website</label>
+<input id="wb-srch-q" class="form-control" name="q" type="search" value="" size="27" maxlength="150">
+<input type="hidden" name="q" value="site:wet-boew.github.io OR site:github.com/wet-boew/">
+</div>
+<button type="submit" id="wb-srch-sub" class="btn btn-default">Search</button>
+</form>
+</section>
+</div>
+</div>
+</div>
+<nav role="navigation" id="wb-sm" data-ajax-replace="../../ajax/sitemenu-en.html" data-trgt="mb-pnl" class="wb-menu visible-md visible-lg" typeof="SiteNavigationElement">
+<div class="container nvbar">
+<h2>Topics menu</h2>
+<div class="row">
+<ul class="list-inline menu">
+<li><a href="../../index-en.html">WET project</a></li>
+<li><a href="../../docs/start-en.html#implement">Implement WET</a></li>
+<li><a href="../../docs/start-en.html">Contribute to WET</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<nav role="navigation" id="wb-bc" property="breadcrumb">
+<h2>Breadcrumb Navigation</h2>
+<div class="container">
+<div class="row">
+<ol class="breadcrumb" typeof="BreadcrumbList">
+<li property="itemListElement" typeof="ListItem">
+<a property="item" typeof="WebPage" href="../../index-en.html"><span property="name">Home</span></a>
+<meta property="position" content="1">
+</li>
+<li property="itemListElement" typeof="ListItem">
+<a property="item" typeof="WebPage" href="../../demos/index-en.html"><span property="name">Working examples</span></a>
+<meta property="position" content="2">
+</li>
+<li property="itemListElement" typeof="ListItem"><span property="name">Data Ajax</span><meta property="position" content="3"></li>
+</ol>
+</div>
+</div>
+</nav>
+</header>
+<main role="main" property="mainContentOfPage" resource="#wb-main" class="container">
+<h1 id="wb-cont" property="name">Data Ajax</h1>
+<ul class="list-inline">
+<li><a class="btn btn-primary" href="../../docs/ref/data-ajax/data-ajax-en.html">Documentation</a></li>
+<li><a class="btn btn-primary" href="https://github.com/wet-boew/wet-boew/issues/new?title=Data%20Ajax:%20">Questions or comments?</a></li>
+</ul>
+<p>A basic AjaxLoader wrapper that inserts AJAXed in content.</p>
+<section class="wb-prettify all-pre">
+<h2>Insert content after an element (<code>data-ajax-after</code>)</h2>
+<section>
+<h3>Example</h3>
+<section data-ajax-after="ajax/data-ajax-extra-en.html" class="original">
+<h4>Hello World</h4>
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</section>
+<section data-ajax-after="ajax/data-ajax-extra-2-en.html" class="original">
+<h4>Hello World - Part 2</h4>
+<p>Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.</p>
+</section>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;section data-ajax-after="ajax/data-ajax-extra-en.html" class="original"&gt;
+	&lt;h4&gt;Hello World&lt;/h4&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section data-ajax-after="ajax/data-ajax-extra-2-en.html" class="original"&gt;
+	&lt;h4&gt;Hello World - Part 2&lt;/h4&gt;
+	&lt;p&gt;Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;J'ai été affiché via Ajax&lt;/h4&gt;
+	&lt;p&gt;J'ai été affiché via Ajax. J'ai été affiché via Ajax. J'ai été affiché via Ajax. J'ai été affiché via Ajax. J'ai été affiché via Ajax. J'ai été affiché via Ajax. J'ai été affiché via Ajax.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-2-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in - Part 2&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Append content to an element (<code>data-ajax-append</code>)</h2>
+<section>
+<h3>Example</h3>
+<div data-ajax-append="ajax/data-ajax-extra-en.html" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+<div data-ajax-append="ajax/data-ajax-extra-2-en.html" class="original">
+<p>Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.</p>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-ajax-append="ajax/data-ajax-extra-en.html" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div data-ajax-append="ajax/data-ajax-extra-2-en.html" class="original"&gt;
+	&lt;p&gt;Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-2-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in - Part 2&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Insert content before an element (<code>data-ajax-before</code>)</h2>
+<section>
+<h3>Example</h3>
+<section data-ajax-before="ajax/data-ajax-extra-en.html" class="original">
+<h4>Hello World</h4>
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</section>
+<section data-ajax-before="ajax/data-ajax-extra-2-en.html" class="original">
+<h4>Hello World - Part 2</h4>
+<p>Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.</p>
+</section>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;section data-ajax-before="ajax/data-ajax-extra-en.html" class="original"&gt;
+	&lt;h4&gt;Hello World&lt;/h4&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/section&gt;
+&lt;section data-ajax-before="ajax/data-ajax-extra-2-en.html" class="original"&gt;
+	&lt;h4&gt;Hello World - Part 2&lt;/h4&gt;
+	&lt;p&gt;Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-2-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in - Part 2&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Prepend content to an element (<code>data-ajax-prepend</code>)</h2>
+<section>
+<h3>Example</h3>
+<div data-ajax-prepend="ajax/data-ajax-extra-en.html" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+<div data-ajax-prepend="ajax/data-ajax-extra-2-en.html" class="original">
+<p>Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.</p>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-ajax-prepend="ajax/data-ajax-extra-en.html" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div data-ajax-prepend="ajax/data-ajax-extra-2-en.html" class="original"&gt;
+	&lt;p&gt;Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-2-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in - Part 2&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Replaces an element (<code>data-ajax-replace</code>)</h2>
+<section>
+<h3>Example</h3>
+<div data-ajax-replace="ajax/data-ajax-extra-en.html" class="original">
+<section>
+<h4>Hello World</h4>
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</section>
+</div>
+<div data-ajax-replace="ajax/data-ajax-extra-2-en.html" class="original">
+<section>
+<h4>Hello World - Part 2</h4>
+<p>Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.</p>
+</section>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-ajax-replace="ajax/data-ajax-extra-en.html" class="original"&gt;
+	&lt;section&gt;
+		&lt;h4&gt;Hello World&lt;/h4&gt;
+		&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+	&lt;/section&gt;
+&lt;/div&gt;
+&lt;div data-ajax-replace="ajax/data-ajax-extra-2-en.html" class="original"&gt;
+	&lt;section&gt;
+		&lt;h4&gt;Hello World - Part 2&lt;/h4&gt;
+		&lt;p&gt;Different example text. Different example text. Different example text. Different example text. Different example text. Different example text.&lt;/p&gt;
+	&lt;/section&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-2-en.html</h4>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in - Part 2&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2. I was ajaxed in - Part 2.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Filtering the content by the URL hash (<code>ajax/data-ajax-filter-en.html#filter-id</code>, v4.0.12+)</h2>
+<section>
+<h3>Example</h3>
+<div data-ajax-append="ajax/data-ajax-filter-en.html#filter-id" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-ajax-append="ajax/data-ajax-filter-en.html#filter-id" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-filter-en.html</h4>
+<pre><code>&lt;section id="filter-id" class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in and filtered by the URL hash&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;ajaxed-in filter-selector&quot;&gt;
+	&lt;h4&gt;I was ajaxed in and filtered by a selector&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;
+</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Filtering the content by a selector (<code>ajax/data-ajax-filter-en.html .filter-selector</code>, v4.0.12+)</h2>
+<section>
+<h3>Example</h3>
+<div data-ajax-append="ajax/data-ajax-filter-en.html .filter-selector" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-ajax-append="ajax/data-ajax-filter-en.html .filter-selector" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-filter-en.html</h4>
+<pre><code>&lt;section id="filter-id" class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in and filtered by the URL hash&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;filter-selector&quot;&gt;&lt;div class="ajaxed-in">
+	&lt;h4&gt;I was ajaxed in and filtered by a selector&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;!-- to illustrate filter out -->
+&lt;ul class="filter-out-selector">
+	&lt;li>Item 1&lt;/li>
+	&lt;li>Item 2&lt;/li>
+	&lt;li>Item 3&lt;/li>
+&lt;/ul>
+&lt;/div>
+&lt;/section&gt;
+</code></pre>
+</section>
+</details>
+</section>
+</section>
+<section>
+<h2>Filtering out the content by a selector</h2>
+<section>
+<h3>Removing one element</h3>
+<p>Data ajax attribute: <code>data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector)"</code></p>
+<div data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector)" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+</section>
+<section>
+<h3>Removing multiple elements</h3>
+<p>Data ajax attribute: <code>data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector, p)</code></p>
+<div data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector, p)" class="original">
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</div>
+</section>
+<section>
+<h3>Removing an element and encoding the output</h3>
+<p>Data ajax attribute: <code>data-wb-ajax='{ "encode": true, "url": "ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector)", "type": "replace" }'</code></p>
+<pre><code data-wb-ajax='{ "encode": true, "url": "ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector)", "type": "replace" }'>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</code></pre>
+</section>
+<section>
+<h3>Source code</h3>
+<details>
+<summary>View code</summary>
+<p>Filtering out one element, in-page HTML</p>
+<pre><code>&lt;div data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *<strong>:not(.filter-out-selector)</strong>" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p>Filtering out multiple elements, in-page HTML</p>
+<pre><code>&lt;div data-ajax-replace="ajax/data-ajax-filter-en.html .filter-selector > div > *<strong>:not(.filter-out-selector, p)</strong>" class="original"&gt;
+	&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<p>Filtering out one element and encoding the output</p>
+<pre><code>&lt;pre>&lt;code data-wb-ajax='{ "encode": true, "url": "ajax/data-ajax-filter-en.html .filter-selector > div > *:not(.filter-out-selector)", "type": "replace" }'>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/code>&lt;/pre></code></pre>
+<p>data-ajax-filter-en.html</p>
+<pre><code>&lt;section class=&quot;ajaxed-in&quot;&gt;
+	&lt;h4&gt;I was ajaxed in and filtered by the URL hash&lt;/h4&gt;
+	&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;filter-selector&quot;&gt;&lt;div class="ajaxed-in">
+&lt;h4&gt;I was ajaxed in and filtered by a selector&lt;/h4&gt;
+&lt;p&gt;I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in. I was ajaxed in.&lt;/p&gt;
+&lt;!-- to illustrate filter out -->
+&lt;ul class="filter-out-selector">
+	&lt;li>Item 1&lt;/li>
+	&lt;li>Item 2&lt;/li>
+	&lt;li>Item 3&lt;/li>
+&lt;/ul>
+&lt;/div&gt;&lt;/section></code></pre>
+</details>
+</section>
+</section>
+<section>
+<h2>Alternative syntax</h2>
+<p>Consult the <a href="../../docs/ref/data-ajax/data-ajax-en.html">documentation</a> for more information regarding the following alternative syntax.</p>
+<h3>Example</h3>
+<div data-wb-ajax='{
+			"url": "ajax/data-ajax-extra-en.html",
+			"type": "append"
+		}' class="original">
+<section>
+<h4>Hello World</h4>
+<p>Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.</p>
+</section>
+</div>
+<details>
+<summary>View code</summary>
+<section>
+<h4>In-page HTML</h4>
+<pre><code>&lt;div data-wb-ajax='{
+		"url": "ajax/data-ajax-extra-en.html",
+		"type": "append"
+	}' class="original"&gt;
+	&lt;section&gt;
+		&lt;h4&gt;Hello World&lt;/h4&gt;
+		&lt;p&gt;Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text. Example text.&lt;/p&gt;
+	&lt;/section&gt;
+&lt;/div&gt;</code></pre>
+</section>
+<section>
+<h4>data-ajax-extra-en.html</h4>
+<pre id="encodeme"><code data-wb-ajax='{ "encode": true, "url": "ajax/data-ajax-extra-en.html", "type": "replace" }'></code></pre>
+<h5>Source code of this code sample</h5>
+<p>It demo the use of the configuration <code>encode</code></p>
+<pre><code data-wb-ajax='{ "encode": true, "url": "data-ajax-en.html #encodeme", "type": "replace" }'></code></pre>
+</section>
+</details>
+</section>
+<section>
+<h2>Conditional filtering using HTTP Referrer</h2>
+<p>AJAX-in content on the condition that the HTTP Referrer matches the <code>httpref</code> value. Use regular expression to refine your HTTP referrer to a broader range of pages.</p>
+<p>To be used for promotional content that is not pertinent to task completion. If you have multiple httpref, see documentation for advanced usage.</p>
+<h3>Example</h3>
+<div data-wb-ajax='{
+					"url": "ajax/httpref.html#enlang",
+					"type": "replace",
+					"httpref": "data-ajax-fr.html"
+					}'>
+<p>This content will be replaced if you browse to this page from the <a href="data-ajax-fr.html">French version of this page</a></p>
+</div>
+<details>
+<summary>View code</summary>
+<pre><code>
+&lt;div data-wb-ajax='{
+				"url": "ajax/httpref.html#enlang",
+				"type": "replace",
+				"httpref": "data-ajax-fr.html"
+				}'&gt;
+	&lt;p&gt;This content will be replaced if you browse to this page from the &lt;a href="../data-ajax-en.html"&gt;French version of this page&lt;/a&gt; page&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+</details>
+</section>
+<section>
+<h2>Code sample</h2>
+<p>AJAX-in any type of code for a code sample</p>
+<pre><code data-wb-ajax='{
+		"url": "ajax/data-ajax-template-en.html",
+		"type": "replace",
+		"encode": true
+	}'></code></pre>
+<details>
+<summary>View code</summary>
+<pre><code>&lt;pre>&lt;code data-wb-ajax='{
+		"url": "ajax/data-ajax-template-en.html",
+		"type": "replace",
+		"encode": true
+	}'>&lt;/code>&lt;/pre></code></pre>
+</details>
+</section>
+<dl id="wb-dtmd">
+<dt>Date modified:&#32;</dt>
+<dd><time property="dateModified">2015-03-09</time></dd>
+</dl>
+</main>
+<footer role="contentinfo" id="wb-info" class="visible-sm visible-md visible-lg wb-navcurr">
+<div class="container">
+<nav role="navigation" class="row">
+<h2>About this site</h2>
+<section class="col-sm-3">
+<h3>Contact us</h3>
+<ul class="list-unstyled">
+<li><a href="https://github.com/wet-boew/wet-boew/issues/new">Questions or comments?</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>About</h3>
+<ul class="list-unstyled">
+<li><a href="../../index-en.html#about">About the Web Experience Toolkit</a></li>
+<li><a rel="external" href="https://www.canada.ca/en/government/system/digital-government/policies-standards.html">About the Web Standards</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>News</h3>
+<ul class="list-unstyled">
+<li><a href="https://github.com/wet-boew/wet-boew/pulse">Recent project activity</a></li>
+<li><a href="https://github.com/wet-boew/wet-boew/graphs">Project statistics</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>Stay connected</h3>
+<ul class="list-unstyled">
+<li><a rel="external" href="https://twitter.com/WebExpToolkit">Twitter</a></li>
+</ul>
+</section>
+</nav>
+</div>
+</footer>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+<script src="../../wet-boew/js/wet-boew.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+		wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Prettify - Working examples - Web Experience Toolkit
+</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<meta name="description" content="Provides syntax highlighting of source code snippets in an HTML page using google-code-prettify.">
+<link rel="alternate" hreflang="fr" href="prettify-fr.html">
+<link href="../../theme-wet-boew/assets/favicon.ico" rel="icon" type="image/x-icon">
+<link rel="stylesheet" href="../../theme-wet-boew/css/theme.min.css">
+<noscript><link rel="stylesheet" href="../../wet-boew/css/noscript.min.css"></noscript>
+</head>
+<body vocab="http://schema.org/" resource="#wb-webpage" typeof="WebPage">
+<nav>
+<ul id="wb-tphp">
+<li class="wb-slc">
+<a class="wb-sl" href="#wb-cont">Skip to main content</a>
+</li>
+<li class="wb-slc visible-sm visible-md visible-lg">
+<a class="wb-sl" href="#wb-info">Skip to "About this site"</a>
+</li>
+</ul>
+</nav>
+<header role="banner">
+<div id="wb-bnr">
+<div id="wb-bar">
+<div class="container">
+<div class="row">
+<section id="wb-lng" class="visible-md visible-lg">
+<h2>Language selection</h2>
+<ul class="text-right">
+<li><a lang="fr" hreflang="fr" href="prettify-fr.html">Français</a></li>
+<li class="curr">English&#32;<span>(current)</span></li>
+</ul>
+</section>
+<section class="wb-mb-links col-xs-12 visible-sm visible-xs" id="wb-glb-mn">
+<h2>Search and menus</h2>
+<ul class="pnl-btn list-inline text-right">
+<li><a href="#mb-pnl" title="Search and menus" aria-controls="mb-pnl" class="overlay-lnk btn btn-sm btn-default" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Search and menus</span></span></span></a></li>
+</ul>
+<div id="mb-pnl"></div>
+</section>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
+<div id="wb-sttl" class="col-md-8">
+<a href="../../index-en.html">
+<img src="../../theme-wet-boew/assets/logo.svg" alt="">
+<span>Web Experience Toolkit<span class="wb-inv">, </span><small>Collaborative open source project led by the Government of Canada</small></span>
+</a>
+</div>
+<section id="wb-srch" class="col-md-4 visible-md visible-lg">
+<h2>Search</h2>
+<form action="https://google.ca/search" method="get" role="search" class="form-inline">
+<div class="form-group">
+<label for="wb-srch-q">Search website</label>
+<input id="wb-srch-q" class="form-control" name="q" type="search" value="" size="27" maxlength="150">
+<input type="hidden" name="q" value="site:wet-boew.github.io OR site:github.com/wet-boew/">
+</div>
+<button type="submit" id="wb-srch-sub" class="btn btn-default">Search</button>
+</form>
+</section>
+</div>
+</div>
+</div>
+<nav role="navigation" id="wb-sm" data-ajax-replace="../../ajax/sitemenu-en.html" data-trgt="mb-pnl" class="wb-menu visible-md visible-lg" typeof="SiteNavigationElement">
+<div class="container nvbar">
+<h2>Topics menu</h2>
+<div class="row">
+<ul class="list-inline menu">
+<li><a href="../../index-en.html">WET project</a></li>
+<li><a href="../../docs/start-en.html#implement">Implement WET</a></li>
+<li><a href="../../docs/start-en.html">Contribute to WET</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<nav role="navigation" id="wb-bc" property="breadcrumb">
+<h2>Breadcrumb Navigation</h2>
+<div class="container">
+<div class="row">
+<ol class="breadcrumb" typeof="BreadcrumbList">
+<li property="itemListElement" typeof="ListItem">
+<a property="item" typeof="WebPage" href="../../index-en.html"><span property="name">Home</span></a>
+<meta property="position" content="1">
+</li>
+<li property="itemListElement" typeof="ListItem">
+<a property="item" typeof="WebPage" href="../../demos/index-en.html"><span property="name">Working examples</span></a>
+<meta property="position" content="2">
+</li>
+<li property="itemListElement" typeof="ListItem"><span property="name">Prettify</span><meta property="position" content="3"></li>
+</ol>
+</div>
+</div>
+</nav>
+</header>
+<main role="main" property="mainContentOfPage" resource="#wb-main" class="container">
+<h1 id="wb-cont" property="name">Prettify</h1>
+<ul class="list-inline">
+<li><a class="btn btn-primary" href="../../docs/ref/prettify/prettify-en.html">Documentation</a></li>
+<li><a class="btn btn-primary" href="https://github.com/wet-boew/wet-boew/issues/new?title=Prettify:%20">Questions or comments?</a></li>
+</ul>
+<p>Syntax highlighting of source code snippets in an html page using <a href="https://github.com/google/code-prettify" rel="external">google-code-prettify</a>.</p>
+<section>
+<h2>How to use</h2>
+<ol>
+<li>Apply <code>class="wb-prettify"</code> to an element on the page to load the component (once per page).</li>
+<li>Apply <code>class="prettyprint"</code> to a <code>pre</code> or <code>code</code> element to apply syntax highlighting. Alternatively use <code>class="wb-prettify all-pre"</code> to apply syntax highlighting to all <code>pre</code> elements on the page.</li>
+<li>Apply <code>class="linenums"</code> to a <code>pre</code> or <code>code</code> element to add line numbers. Alternatively use <code>class="wb-prettify linenums"</code> to apply line numbers to all applicable <code>pre</code> elements on the page. Specify the starting number by adding <code>linenums:#</code> before <code>linenums</code>.</li>
+<li>Add extra language support by using <code>class="wb-prettify lang-*"</code> (e.g., <code>class="wb-prettify lang-css"</code>) and applying <code>class="lang-*"</code> to each applicable <code>pre</code> or <code>code</code> element. Supported formats are below:
+<ul>
+<li>lang-apollo</li>
+<li>lang-clj</li>
+<li>lang-css</li>
+<li>lang-dart</li>
+<li>lang-go</li>
+<li>lang-hs</li>
+<li>lang-lisp</li>
+<li>lang-lua</li>
+<li>lang-ml</li>
+<li>lang-n</li>
+<li>lang-proto</li>
+<li>lang-scala</li>
+<li>lang-sql</li>
+<li>lang-tex</li>
+<li>lang-vb</li>
+<li>lang-vhdl</li>
+<li>lang-wiki</li>
+<li>lang-xq</li>
+<li>lang-yaml</li>
+</ul>
+</li>
+</ol>
+</section>
+<section>
+<h2 id="examples" class="wb-prettify all-pre lang-css">Examples</h2>
+<section>
+<h3>HTML</h3>
+<pre><code>&lt;form action="#" method="post"&gt;
+	&lt;div&gt;
+		&lt;label for="data1"&gt;Form input default appearance:&lt;/label&gt;
+		&lt;input name="data1" type="text" id="data1"&gt;
+	&lt;/div&gt;
+	&lt;div&gt;
+		&lt;label for="data2"&gt;Form text area default appearance:&lt;/label&gt;
+		&lt;textarea name="data2" cols="15" rows="3" id="data2"&gt;&lt;/textarea&gt;
+	&lt;/div&gt;
+	&lt;div&gt;
+		&lt;label for="data4"&gt;Form &lt;code&gt;select&lt;/code&gt; default appearance:&lt;/label&gt;
+		&lt;select id="data4" name="data4"&gt;
+			&lt;option value="Option 1"&gt;Option 1&lt;/option&gt;
+			&lt;option value="Option 2"&gt;Option 2&lt;/option&gt;
+			&lt;option value="Option 3"&gt;Option 3&lt;/option&gt;
+			&lt;option value="Option 4"&gt;Option 4&lt;/option&gt;
+		&lt;/select&gt;
+	&lt;/div&gt;
+	&lt;fieldset&gt;
+		&lt;legend&gt;Form &lt;code&gt;legend&lt;/code&gt;, &lt;code&gt;fieldset&lt;/code&gt; and &lt;code&gt;checkbox&lt;/code&gt; default appearance&lt;/legend&gt;
+		&lt;div&gt;
+			&lt;input name="checkbox" type="checkbox" id="data5" value="checkbox"&gt;&#160;&lt;label for="data5"&gt;Option 1&lt;/label&gt;&#160;&#160;
+			&lt;input name="checkbox" type="checkbox" id="data6" value="checkbox"&gt;&#160;&lt;label for="data6"&gt;Option 2&lt;/label&gt;&#160;&#160;
+			&lt;input name="checkbox" type="checkbox" id="data7" value="checkbox"&gt;&#160;&lt;label for="data7"&gt;Option 3&lt;/label&gt;&#160;&#160;
+			&lt;input name="checkbox" type="checkbox" id="data8" value="checkbox"&gt;&#160;&lt;label for="data8"&gt;Option 4&lt;/label&gt;
+		&lt;/div&gt;
+	&lt;/fieldset&gt;
+	&lt;div&gt;
+		&lt;input name="submit" type="submit" id="submit" value="Submit default appearance"&gt;
+		&lt;input name="reset" type="reset" id="reset" value="Reset default appearance"&gt;
+	&lt;/div&gt;
+&lt;/form&gt;</code></pre>
+</section>
+<section>
+<h3>CSS (uses linenums)</h3>
+<pre class="prettyprint lang-css linenums"><code>#gcwu-date-mod dt,#gcwu-date-mod dd{
+	float:left;
+}
+
+#gcwu-date-mod dd{
+	margin:0 0 0 10px;
+}
+
+#gcwu-content h2,#gcwu-priorities h3{
+	color:#333;
+	font-weight:400;
+}
+
+#gcwu-content h2,#gcwu-priorities h3{
+	border:none;
+	margin-bottom:5px;
+	font-size:1.6em;
+}
+
+div#gcwu-headlines ul li,div#gcwu-headlines ul{
+	list-style:none !important;
+	margin:0 !important;
+	padding:0 !important;
+}</code></pre>
+</section>
+<section>
+<h3>JavaScript (uses linenums:50 and linenums)</h3>
+<pre class="prettyprint linenums:50 linenums"><code>/**
+ * Initialize the plugin. This only runs once on the DOM.
+ * @function init
+ */
+init = function() {
+	var cssClass, cssClasses, i, len, $pre,
+		$elm = $( this ),
+		modeJS = wb.getMode() + ".min.js",
+		deps = [ "site!deps/prettify" + modeJS ],
+		settings = $.extend( {}, defaults, $elm.data() );
+
+	wb.remove( selector );
+
+	// Check the element for `lang-*` syntax CSS classes
+	cssClasses = typeof $elm[0].className === "string" ? $elm[0].className.split( " " ) : [];
+	for ( i = 0, len = cssClasses.length; i &lt; len; i++ ) {
+		cssClass = cssClasses[ i ];
+		if ( cssClass.indexOf( "lang-" ) === 0 ) {
+			deps.push( "site!deps/" + cssClass + modeJS );
+		}
+	}
+
+	// CSS class overrides of settings
+	settings.allpre = settings.allpre || $elm.hasClass( "all-pre" );
+	settings.linenums = settings.linenums || $elm.hasClass( "linenums" );
+
+	// Apply global settings
+	if ( settings.allpre || settings.linenums ) {
+		$pre = $( "pre" );
+		if ( settings.allpre ) {
+			$pre.addClass( "prettyprint" );
+		}
+		if ( settings.linenums ) {
+			$pre.filter( ".prettyprint" ).addClass( "linenums" );
+		}
+	}
+
+	// Load the required dependencies and prettify the code once finished
+	Modernizr.load({
+		load: deps,
+		complete: function() {
+			wb.doc.trigger( "prettyprint.wb-prettify" );
+		}
+	});
+}</code></pre>
+</section>
+<section>
+<h3>Before and after comparison</h3>
+<div class="row">
+<div class="col-md-6">
+<h4>Before</h4>
+<pre><code>
+	&lt;section id="wb-srch" class="<del>col-lg-8 text-right</del>"&gt;
+		&lt;h2&gt;Search&lt;/h2&gt;
+		&lt;form action="#" method="post" name="cse-search-box" role="search"<del> class="form-inline"</del>&gt;
+			&lt;div class="form-group"&gt;
+				&lt;label for="wb-srch-q" class="wb-inv"&gt;Search Canada.ca&lt;/label&gt;
+				&lt;input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="34" maxlength="170" placeholder="Search Canada.ca"&gt;
+				&lt;datalist id="wb-srch-q-ac"&gt;&lt;/datalist&gt;
+			&lt;/div&gt;
+			&lt;div class="form-group submit"&gt;
+				&lt;button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"&gt;
+					&lt;span class="glyphicon-search glyphicon"&gt;&lt;/span&gt;
+					&lt;span class="wb-inv"&gt;Search&lt;/span&gt;
+				&lt;/button&gt;
+			&lt;/div&gt;
+		&lt;/form&gt;
+	&lt;/section&gt;
+	</code></pre>
+</div>
+<div class="col-md-6">
+<h4>After</h4>
+<pre><code>
+	&lt;section id="wb-srch" class="<ins>col-lg-offset-4 col-md-offset-4 col-sm-offset-2 col-xs-12 col-sm-5 col-md-4</ins>"&gt;
+		&lt;h2&gt;Search&lt;/h2&gt;
+		&lt;form action="#" method="post" name="cse-search-box" role="search"&gt;
+			&lt;div class="form-group<ins> wb-srch-qry</ins>"&gt;
+				&lt;label for="wb-srch-q" class="wb-inv"&gt;Search Canada.ca&lt;/label&gt;
+				&lt;input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="34" maxlength="170" placeholder="Search Canada.ca"&gt;
+				&lt;datalist id="wb-srch-q-ac"&gt;&lt;/datalist&gt;
+			&lt;/div&gt;
+			&lt;div class="form-group submit"&gt;
+				&lt;button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"&gt;
+					&lt;span class="glyphicon-search glyphicon"&gt;&lt;/span&gt;
+					&lt;span class="wb-inv"&gt;Search&lt;/span&gt;&lt;/button&gt;
+			&lt;/div&gt;
+		&lt;/form&gt;
+	&lt;/section&gt;
+	</code></pre>
+</div>
+</div>
+</section>
+</section>
+<dl id="wb-dtmd">
+<dt>Date modified:&#32;</dt>
+<dd><time property="dateModified">2014-02-19</time></dd>
+</dl>
+</main>
+<footer role="contentinfo" id="wb-info" class="visible-sm visible-md visible-lg wb-navcurr">
+<div class="container">
+<nav role="navigation" class="row">
+<h2>About this site</h2>
+<section class="col-sm-3">
+<h3>Contact us</h3>
+<ul class="list-unstyled">
+<li><a href="https://github.com/wet-boew/wet-boew/issues/new">Questions or comments?</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>About</h3>
+<ul class="list-unstyled">
+<li><a href="../../index-en.html#about">About the Web Experience Toolkit</a></li>
+<li><a rel="external" href="https://www.canada.ca/en/government/system/digital-government/policies-standards.html">About the Web Standards</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>News</h3>
+<ul class="list-unstyled">
+<li><a href="https://github.com/wet-boew/wet-boew/pulse">Recent project activity</a></li>
+<li><a href="https://github.com/wet-boew/wet-boew/graphs">Project statistics</a></li>
+</ul>
+</section>
+<section class="col-sm-3">
+<h3>Stay connected</h3>
+<ul class="list-unstyled">
+<li><a rel="external" href="https://twitter.com/WebExpToolkit">Twitter</a></li>
+</ul>
+</section>
+</nav>
+</div>
+</footer>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+<script src="../../wet-boew/js/wet-boew.min.js"></script>
+</body>
+</html>
