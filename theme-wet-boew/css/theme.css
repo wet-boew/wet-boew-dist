@@ -1,7 +1,7 @@
 /*!
  * Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
  * wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html
- * v4.0.98.3 - 2026-12-10
+ * v4.0.98.3 - 2026-12-11
  *
  */
 
@@ -10,7 +10,7 @@
 /*!
  * Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
  * wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html
- * v4.0.98.3 - 2026-12-10
+ * v4.0.98.3 - 2026-12-11
  *
  */
 /*
@@ -9499,7 +9499,6 @@ body.wb-modal .modal-dialog summary {
   padding-bottom: 0;
 }
 .wb-menu .menu > li > details[open] > summary {
-  display: inline-block !important;
   margin-bottom: 0;
 }
 .wb-menu .menu > li > details > summary {
